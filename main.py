@@ -1,0 +1,34 @@
+#!/usr/bin/env python3
+"""news-image-20261128 entry: copy the artwork to /output/entry.png.
+
+The artwork is entry.png beside this file: a one-page newspaper front
+page summing up Saturday 28 November 2026 in six stories (Victoria votes
+out Labor after 12 years, Liberals win a landslide and Jess Wilson is to
+become premier; Taiwan votes in local polls with a nuclear referendum on
+the ballot as China sends jets and ships; Germany passes a record 556
+billion euro budget for 2027, 317 votes to 260; Spain heads to a snap
+election with conservatives leading the final polls; cult leader Paul
+Mackenzie is found guilty over the deaths of 123 followers in the
+Shakahola fasting case; and Kyiv offers a Black Sea ceasefire so grain
+ships can sail).
+Standard library only, no network, deterministic: the same bytes are
+written on every run.
+"""
+import os
+import shutil
+
+
+def main():
+    here = os.path.dirname(os.path.abspath(__file__))
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    src = os.path.join(here, "entry.png")
+    dst = os.path.join(out_dir, "entry.png")
+    shutil.copyfile(src, dst)
+    # The gate reads exactly the bytes written: refuse a partial copy.
+    if os.path.getsize(dst) != os.path.getsize(src):
+        raise SystemExit("entry.png copy incomplete")
+
+
+if __name__ == "__main__":
+    main()
